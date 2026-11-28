@@ -1,0 +1,25 @@
+---
+layout: layouts/base.njk
+title: News
+---
+{% from "partials/macros.njk" import phero, newsCard with context %}
+{{ phero("News", "News &amp; updates", "News", "Field days, trainings, partnerships and milestones, posted by our team.", "/assets/img/training-group-2.jpg", "center 35%") }}
+
+<section><div class="wrap">
+{%- set featured = collections.news | first %}
+{% if featured %}
+  <article class="card feature">
+    <a class="fimg" href="{{ featured.url }}" tabindex="-1" aria-hidden="true">
+      {% if featured.data.image %}<img src="{{ featured.data.image }}" alt="" sizes="(max-width: 900px) 100vw, 640px" style="object-position:{{ featured.data.image_position or 'center' }}">
+      {% else %}<div class="graphic" style="height:100%"><div class="gt"><img src="/assets/img/logo-badge.png" alt="" width="110" height="110" style="margin:0 auto 20px" eleventy:ignore><b>{{ featured.data.title }}</b><span>{{ featured.data.category }}</span></div></div>{% endif %}
+    </a>
+    <div class="bd"><div class="meta"><span class="pill gold">{{ featured.data.category }}</span>{{ featured.date | showDate(featured.data.display_date) }}</div>
+      <h2><a href="{{ featured.url }}">{{ featured.data.title }}</a></h2>
+      <p>{{ featured.data.summary }}</p>
+      <a class="link" href="{{ featured.url }}">Read more</a></div>
+  </article>
+{% endif %}
+  <div class="grid g3">
+  {%- for post in collections.news %}{% if not loop.first %}{{ newsCard(post) }}{% endif %}{% endfor %}
+  </div>
+</div></section>

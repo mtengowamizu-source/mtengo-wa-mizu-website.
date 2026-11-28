@@ -1,0 +1,16 @@
+<footer><div class="wrap"><div class="cols">
+  <div>
+    <div class="fb"><img src="/assets/img/logo-badge.png" alt="" width="64" height="64" eleventy:ignore><span class="nm">{{ site.name }}<small>{{ site.subtitle }}</small></span></div>
+    <p>{{ site.tagline }}</p>
+    <p style="margin-top:14px;font-size:13px">Reg. No. {{ site.reg_no }}</p>
+  </div>
+  <div><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/what-we-do/">What We Do</a></li><li><a href="/team/">Team</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+  <div><h4>Our work</h4><ul><li><a href="/projects/">Projects</a></li><li><a href="/mt-trace/">MT-TRACE</a></li><li><a href="/news/">News</a></li><li><a href="/publications/">Publications</a></li></ul></div>
+  <div><h4>Contact</h4><ul>
+    <li>{{ site.address }}</li><li>{{ site.po_box }}</li>
+    {%- for p in site.phones %}<li><a href="tel:{{ p | replace(' ', '') | replace('(0)', '') }}">{{ p }}</a></li>{% endfor %}
+    <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+  </ul></div>
+</div>
+<div class="base"><span>&copy; {{ "" | year }} {{ site.name }}. All rights reserved.</span><span><a href="/admin/">Staff login</a></span></div>
+</div></footer>

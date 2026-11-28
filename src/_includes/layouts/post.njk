@@ -1,0 +1,29 @@
+---
+layout: layouts/base.njk
+---
+{% from "partials/macros.njk" import ph, newsCard with context %}
+<section class="phero plain post-hero"><div class="wrap narrow-wrap">
+  <div class="crumb"><a href="/">Home</a> &nbsp;/&nbsp; <a href="/news/">News</a></div>
+  <div class="meta light"><span class="pill gold">{{ category }}</span><time datetime="{{ page.date | isoDate }}">{{ page.date | showDate(display_date) }}</time></div>
+  <h1>{{ title }}</h1>
+  {% if summary %}<p class="lead">{{ summary }}</p>{% endif %}
+</div></section>
+
+<article><div class="wrap narrow-wrap">
+  {% if image %}<figure class="ph post-img"><img src="{{ image }}" alt="{{ title }}" sizes="(max-width: 900px) 100vw, 860px" loading="eager" style="object-position:{{ image_position or 'center' }}"></figure>{% endif %}
+  <div class="prose">{{ content | safe }}</div>
+  {% if gallery and gallery.length %}
+  <div class="grid {{ 'g2' if gallery.length == 2 else 'g3' }} tight" style="margin-top:36px">
+    {%- for g in gallery %}{{ ph(g.image, 230, g.caption, "center", "(max-width: 900px) 100vw, 300px") }}{% endfor %}
+  </div>
+  {% endif %}
+  <p style="margin-top:44px"><a class="link back" href="/news/">Back to all news</a></p>
+</div></article>
+
+{%- set others = collections.news | exclude(page.url) | limit(3) %}
+{% if others.length %}
+<section class="bg-sand"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">More news</div><h2>Latest from the field</h2></div>
+  <div class="grid g3">{% for p in others %}{{ newsCard(p) }}{% endfor %}</div>
+</div></section>
+{% endif %}

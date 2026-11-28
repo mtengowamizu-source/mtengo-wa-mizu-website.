@@ -1,0 +1,28 @@
+---
+layout: layouts/base.njk
+title: Team
+---
+{% from "partials/macros.njk" import phero with context %}
+{{ phero("Team", "Our team", "The people behind the work", "A small team with deep field experience, led by our Founder and CEO.") }}
+
+<section><div class="wrap">
+{%- for m in collections.team %}{% if m.data.lead %}
+  <div class="split lead-person">
+    <figure class="ph" style="aspect-ratio:1/1">{% if m.data.photo %}<img src="{{ m.data.photo }}" alt="{{ m.data.name }}" sizes="(max-width: 900px) 100vw, 440px" style="object-position:center 30%">{% else %}<div class="person"><div class="pic">{{ m.data.name | initials }}</div></div>{% endif %}</figure>
+    <div><div class="eyebrow">{{ m.data.role }}</div><h2 style="margin:14px 0 6px">{{ m.data.name }}</h2>
+    {% if m.data.qualifications %}<p class="quals">{{ m.data.qualifications }}</p>{% endif %}
+    <p>{{ m.data.bio }}</p></div>
+  </div>
+{%- endif %}{% endfor %}
+
+  <div class="sec-head"><div class="eyebrow">Our team</div><h2>Leadership and operations</h2></div>
+  <div class="grid g4">
+  {%- for m in collections.team %}{% if not m.data.lead %}
+    <div class="person">
+      <div class="pic">{% if m.data.photo %}<img src="{{ m.data.photo }}" alt="{{ m.data.name }}" sizes="(max-width: 900px) 100vw, 280px">{% else %}{{ m.data.name | initials }}{% endif %}</div>
+      <h3>{{ m.data.name }}</h3><div class="role">{{ m.data.role }}</div>
+      <p>{% if m.data.qualifications %}{{ m.data.qualifications }}. {% endif %}{{ m.data.bio }}</p>
+    </div>
+  {%- endif %}{% endfor %}
+  </div>
+</div></section>

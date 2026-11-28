@@ -1,0 +1,226 @@
+# ------------------------------------------------------------------
+#  Staff admin settings for the MTENGO wa MIZU LTD website
+#  The ONE line you must change during setup is "repo" below:
+#  put your GitHub username in place of YOUR-GITHUB-USERNAME.
+# ------------------------------------------------------------------
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/mtengo-wa-mizu-website
+  branch: main
+  commit_messages:
+    create: "Add {{collection}}: {{slug}}"
+    update: "Update {{collection}}: {{slug}}"
+    delete: "Delete {{collection}}: {{slug}}"
+    uploadMedia: "Upload {{path}}"
+    deleteMedia: "Delete {{path}}"
+
+# Lets you edit on your own computer with "npm run cms" (optional)
+local_backend: true
+
+publish_mode: simple
+logo_url: /assets/img/logo-badge.png
+media_folder: src/assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  # ---------------- NEWS ----------------
+  - name: news
+    editor: { preview: false }
+    label: News
+    label_singular: News post
+    description: Field days, trainings, partnerships and milestones. The newest post appears first on the home page.
+    folder: src/content/news
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    summary: "{{title}} ({{date}})"
+    sortable_fields: [{ field: date, default_sort: desc }, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "D MMMM YYYY", time_format: false, picker_utc: true, default: "{{now}}" }
+      - { label: "Show date as", name: display_date, widget: string, required: false, hint: "Only if you don't want the full date shown, e.g. 'July 2024' or '2025'." }
+      - { label: Category, name: category, widget: select, options: [Programme, Training, Research, Production, Partnership, Event, Announcement] }
+      - { label: Short summary, name: summary, widget: text, hint: "One or two sentences. Shown on the news cards." }
+      - { label: Main photo, name: image, widget: image, required: false, choose_url: false, hint: "Landscape photos look best." }
+      - label: Photo focus
+        name: image_position
+        widget: select
+        required: false
+        default: center
+        options:
+          - { label: Middle, value: center }
+          - { label: Top, value: "center 20%" }
+          - { label: Bottom, value: "center 80%" }
+      - label: More photos
+        name: gallery
+        widget: list
+        required: false
+        summary: "{{caption}}"
+        fields:
+          - { label: Photo, name: image, widget: image, choose_url: false }
+          - { label: Caption, name: caption, widget: string, required: false }
+      - { label: Story, name: body, widget: markdown }
+      - { label: "Hide (save as draft)", name: draft, widget: boolean, default: false, required: false }
+
+  # ---------------- PROJECTS ----------------
+  - name: projects
+    editor: { preview: false }
+    label: Projects
+    label_singular: Project
+    description: Each project gets its own page. Use "Order" to choose its place on the Projects page (1 = first).
+    folder: src/content/projects
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    summary: "{{order}}. {{title}} ({{category}})"
+    sortable_fields: [{ field: order, default_sort: asc }, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Order, name: order, widget: number, value_type: int, default: 10, min: 1 }
+      - { label: Type, name: category, widget: select, options: [Production, Training, Consulting, Innovation, Research, Digital, Programme] }
+      - { label: Status, name: status, widget: select, options: [Ongoing, Completed, Prototype, Planned], default: Ongoing }
+      - { label: Short summary, name: summary, widget: text }
+      - { label: Main photo, name: image, widget: image, required: false, choose_url: false }
+      - label: Photo focus
+        name: image_position
+        widget: select
+        required: false
+        default: center
+        options:
+          - { label: Middle, value: center }
+          - { label: Top, value: "center 20%" }
+          - { label: Bottom, value: "center 80%" }
+      - label: Key facts
+        name: facts
+        widget: list
+        required: false
+        summary: "{{label}}: {{value}}"
+        hint: "Shown in the 'At a glance' box, e.g. Location: Thyolo District"
+        fields:
+          - { label: Label, name: label, widget: string }
+          - { label: Value, name: value, widget: string }
+      - label: More photos
+        name: gallery
+        widget: list
+        required: false
+        summary: "{{caption}}"
+        fields:
+          - { label: Photo, name: image, widget: image, choose_url: false }
+          - { label: Caption, name: caption, widget: string, required: false }
+      - { label: "Button text", name: cta_text, widget: string, required: false, hint: "Default is 'Talk to us'." }
+      - { label: "Send visitors to another page instead", name: link, widget: string, required: false, hint: "e.g. /mt-trace/" }
+      - { label: Description, name: body, widget: markdown, required: false }
+      - { label: "Hide (save as draft)", name: draft, widget: boolean, default: false, required: false }
+
+  # ---------------- PUBLICATIONS ----------------
+  - name: publications
+    editor: { preview: false }
+    label: Publications
+    label_singular: Publication
+    folder: src/content/publications
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    summary: "{{title}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "D MMMM YYYY", time_format: false, picker_utc: true, default: "{{now}}" }
+      - { label: "Show date as", name: display_date, widget: string, required: false, hint: "e.g. '2025'" }
+      - { label: Type, name: type, widget: select, options: [Research paper, Presentation, Report, Policy brief, Article] }
+      - { label: "Where published or presented", name: venue, widget: string, required: false }
+      - { label: Authors, name: authors, widget: string, required: false }
+      - { label: Abstract, name: abstract, widget: text, required: false }
+      - { label: PDF file, name: pdf, widget: file, required: false, choose_url: false }
+      - { label: "Online link", name: link, widget: string, required: false }
+      - { label: Photo, name: image, widget: image, required: false, choose_url: false }
+      - { label: Photo focus, name: image_position, widget: hidden, default: center }
+      - { label: "Hide (save as draft)", name: draft, widget: boolean, default: false, required: false }
+
+  # ---------------- TEAM ----------------
+  - name: team
+    editor: { preview: false }
+    label: Team
+    label_singular: Team member
+    description: Use "Order" to arrange people (1 = first). Tick "Lead person" for the CEO only.
+    folder: src/content/team
+    create: true
+    identifier_field: name
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    summary: "{{order}}. {{name}} ({{role}})"
+    sortable_fields: [{ field: order, default_sort: asc }, name]
+    fields:
+      - { label: Name, name: name, widget: string }
+      - { label: Role, name: role, widget: string }
+      - { label: Order, name: order, widget: number, value_type: int, default: 10, min: 1 }
+      - { label: "Lead person (shown large at the top)", name: lead, widget: boolean, default: false, required: false }
+      - { label: Qualifications, name: qualifications, widget: string, required: false }
+      - { label: Short bio, name: bio, widget: text }
+      - { label: Photo, name: photo, widget: image, required: false, choose_url: false, hint: "Square or portrait photo. Leave empty to show initials." }
+      - { label: "Hide (save as draft)", name: draft, widget: boolean, default: false, required: false }
+
+  # ---------------- COMPANY SETTINGS ----------------
+  - name: settings
+    label: Company settings
+    editor: { preview: false }
+    files:
+      - name: site
+        label: Contact details, home page and partners
+        file: src/_data/site.json
+        format: json
+        fields:
+          - { label: Company name, name: name, widget: string, hint: "Always written MTENGO wa MIZU LTD" }
+          - { label: Line under the name, name: subtitle, widget: string }
+          - { label: Tagline, name: tagline, widget: string }
+          - { label: "Description (for Google)", name: description, widget: text }
+          - { label: "Website address", name: url, widget: string, hint: "Change when you connect your own domain, e.g. https://www.yourdomain.mw" }
+          - { label: Registration number, name: reg_no, widget: string }
+          - { label: Office address, name: address, widget: string }
+          - { label: Postal address, name: po_box, widget: string }
+          - { label: Phone numbers, name: phones, widget: list, field: { label: Phone, name: phone, widget: string } }
+          - { label: Email, name: email, widget: string }
+          - { label: "WhatsApp number", name: whatsapp, widget: string, required: false }
+          - { label: "Contact form key (Web3Forms)", name: web3forms_key, widget: string, required: false, hint: "Leave empty and the form opens the visitor's email app instead." }
+          - { label: "MT-TRACE one-pager (PDF)", name: mt_trace_onepager, widget: file, required: false, choose_url: false }
+          - label: Home page banner
+            name: announcement
+            widget: object
+            fields:
+              - { label: Show banner, name: show, widget: boolean, default: true }
+              - { label: Small label, name: label, widget: string, required: false }
+              - { label: Headline, name: text, widget: string }
+              - { label: Detail, name: detail, widget: string, required: false }
+              - { label: "Link", name: link, widget: string, required: false }
+          - label: Home page figures
+            name: stats
+            widget: list
+            summary: "{{value}} {{label}}"
+            fields:
+              - { label: Figure, name: value, widget: string }
+              - { label: Description, name: label, widget: string }
+          - label: Milestones (About page)
+            name: milestones
+            widget: list
+            summary: "{{year}}: {{text}}"
+            fields:
+              - { label: Year, name: year, widget: string }
+              - { label: What happened, name: text, widget: text }
+          - label: Programmes and partners
+            name: partners
+            widget: list
+            summary: "{{name}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: "Short note (home page)", name: note, widget: string }
+              - { label: "Full description (About page)", name: detail, widget: text }
+          - label: Who we work with (home page)
+            name: clients
+            widget: list
+            summary: "{{name}}"
+            fields:
+              - { label: Group, name: name, widget: string }
+              - { label: Extra words, name: text, widget: string, required: false }

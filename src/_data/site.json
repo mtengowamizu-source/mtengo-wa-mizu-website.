@@ -1,0 +1,115 @@
+{
+  "name": "MTENGO wa MIZU LTD",
+  "subtitle": "Agribusiness & Agro-Solutions",
+  "tagline": "Rooted in Agriculture. Growing Business. Transforming Lives.",
+  "description": "MTENGO wa MIZU LTD is a Malawian agribusiness and agricultural development consultancy based in Salima, with horticultural production in Thyolo and food safety and traceability work across Malawi.",
+  "url": "https://mtengo-wa-mizu.pages.dev",
+  "reg_no": "COY-9AFZ5V",
+  "address": "Along Chipiku+ Road, opposite SIIC, Salima",
+  "po_box": "P.O. Box 21, Salima, Malawi",
+  "phones": [
+    "+265 (0) 884 402 085",
+    "+265 (0) 989 158 594"
+  ],
+  "email": "mtengowamizu@gmail.com",
+  "whatsapp": "",
+  "web3forms_key": "",
+  "mt_trace_onepager": "",
+  "announcement": {
+    "show": true,
+    "label": "2026–27",
+    "text": "Selected for ASIF Ignite Africa Cohort 1",
+    "detail": "implemented by UNIDO in collaboration with BFA Global.",
+    "link": "/news/asif-ignite-africa-cohort-1/"
+  },
+  "stats": [
+    {
+      "value": "2021",
+      "label": "Founded"
+    },
+    {
+      "value": "2023",
+      "label": "Registered as a limited company"
+    },
+    {
+      "value": "10+ years",
+      "label": "Team experience on World Bank and IFAD-funded programmes"
+    },
+    {
+      "value": "2 divisions",
+      "label": "Agricultural Production and Agro-Solutions"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "2021",
+      "text": "Founded. Began agricultural development consulting."
+    },
+    {
+      "year": "2023",
+      "text": "Registered as MTENGO wa MIZU LTD."
+    },
+    {
+      "year": "2024",
+      "text": "Thyolo horticultural project begins. Solar-powered irrigation installed at Nakondwa Farm in July."
+    },
+    {
+      "year": "2025",
+      "text": "AgroSolutions research paper presented at NCST."
+    },
+    {
+      "year": "2026",
+      "text": "Crop protection training for farmers. Selected for ASIF Ignite Africa Cohort 1."
+    }
+  ],
+  "partners": [
+    {
+      "name": "COLEAD",
+      "note": "FFM+ Project",
+      "detail": "Development and technical support partner, FFM+ Project"
+    },
+    {
+      "name": "UNIDO × BFA Global",
+      "note": "ASIF Ignite Africa",
+      "detail": "ASIF Ignite Africa Cohort 1 participant. ASIF is implemented by UNIDO in collaboration with BFA Global under the Adaptation Fund Climate Innovation Accelerator"
+    },
+    {
+      "name": "IMAGRI",
+      "note": "Ireland Malawi Agri-food Systems",
+      "detail": "Part of the Ireland Malawi Agri-food Systems Programme, strengthening food safety and food businesses in Malawi"
+    },
+    {
+      "name": "IRC-FNSSA",
+      "note": "AU-EU Policy Dialogue",
+      "detail": "Associate Member, High Level Policy Dialogue under the AU-EU Research and Innovation Partnership"
+    },
+    {
+      "name": "Economic Sense",
+      "note": "Processing assessment",
+      "detail": "Assessed our capability to move into processing and value addition"
+    },
+    {
+      "name": "LUANAR",
+      "note": "Drone demonstration",
+      "detail": "Partner, with CAGE Consulting, in an agricultural drone demonstration"
+    }
+  ],
+  "clients": [
+    {
+      "name": "Agro-processors",
+      "text": "producing packaged food products"
+    },
+    {
+      "name": "Farmer cooperatives",
+      "text": "in Salima"
+    },
+    {
+      "name": "Hospitality and agroprocessing buyers",
+      "text": ""
+    },
+    {
+      "name": "Development programmes",
+      "text": "and technical partners"
+    }
+  ]
+}

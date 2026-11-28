@@ -1,0 +1,42 @@
+---
+layout: layouts/base.njk
+title: What We Do
+---
+{% from "partials/macros.njk" import phero, ph with context %}
+{{ phero("What We Do", "Two divisions, one purpose", "We grow food, and build the systems around it", "Production on the ground, and solutions that help others produce better.", "/assets/img/soybean.jpg") }}
+
+<section id="production"><div class="wrap split">
+  <div><span class="pill">01 &middot; Agricultural Production</span><h2 style="margin:16px 0 16px">Growing in the field</h2>
+  <p class="muted">We focus on horticultural production and processing, with hospitality businesses and agroprocessors as our core customers.</p>
+  <ul class="ticks"><li><b>Thyolo horticultural project</b>, started in 2024</li>
+  <li><b>Nakondwa Farm</b>: solar-powered irrigation, installed July 2024</li>
+  <li><b>Mwalala Farm</b>: on-farm biogas</li>
+  <li><b>GAP-aligned practice</b> for food safety, crop protection and traceability</li></ul></div>
+  <div class="grid g2 tight">{{ ph("/assets/img/tomato-1.jpg", 420, "Tomato production", "center 60%", "(max-width: 900px) 50vw, 280px") }}<div class="grid tight">{{ ph("/assets/img/solar-irrigation.jpg", 202, "Solar-powered irrigation, Nakondwa Farm", "center 45%", "(max-width: 900px) 50vw, 280px") }}{{ ph("/assets/img/biogas.jpg", 202, "Biogas digester", "center", "(max-width: 900px) 50vw, 280px") }}</div></div>
+</div>
+<div class="wrap grid g3 tight" style="margin-top:16px">{{ ph("/assets/img/field-prep.jpg", 230, "Preparing land for irrigation", "center 55%", "(max-width: 900px) 100vw, 380px") }}{{ ph("/assets/img/soybean.jpg", 230, "Soybean crop", "center 60%", "(max-width: 900px) 100vw, 380px") }}{{ ph("/assets/img/tomato-2.jpg", 230, "Hillside tomatoes", "center 65%", "(max-width: 900px) 100vw, 380px") }}</div></section>
+
+<section class="bg-sand" id="agro-solutions"><div class="wrap split">
+  <div class="grid g2 tight">{{ ph("/assets/img/training-group-2.jpg", 420, "Farmer training", "center 30%", "(max-width: 900px) 50vw, 280px") }}<div class="grid tight">{{ ph("/assets/img/workshop.jpg", 202, "Training workshop", "center", "(max-width: 900px) 50vw, 280px") }}{{ ph("/assets/img/agro-processors.jpg", 202, "With agro-processing clients", "center 35%", "(max-width: 900px) 50vw, 280px") }}</div></div>
+  <div><span class="pill">02 &middot; Agro-Solutions</span><h2 style="margin:16px 0 16px">Consulting and systems</h2>
+  <ul class="ticks"><li><b>Agricultural development consultancy</b></li><li><b>Food safety and traceability systems</b>, including <a href="/mt-trace/">MT-TRACE</a></li>
+  <li><b>Farmer training</b> in crop protection and safe pesticide use</li><li><b>Technical assistance</b> for cooperatives and development partners</li></ul>
+  <a class="btn btn-forest" style="margin-top:30px" href="/contact/">Discuss a project</a></div>
+</div>
+<div class="wrap grid g3 tight" style="margin-top:16px">{{ ph("/assets/img/ppe-spraying.jpg", 230, "Safe spraying in the field", "center 22%", "(max-width: 900px) 100vw, 380px") }}{{ ph("/assets/img/ppe-indoor.jpg", 230, "Protective equipment demonstration", "center 25%", "(max-width: 900px) 100vw, 380px") }}{{ ph("/assets/img/ppe-kit.jpg", 230, "Full protective kit", "center 25%", "(max-width: 900px) 100vw, 380px") }}</div></section>
+
+<section id="innovation"><div class="wrap split">
+  <div><span class="pill">03 &middot; Innovation</span><h2 style="margin:16px 0 16px">Drones in agriculture</h2>
+  <p class="muted">With LUANAR and CAGE Consulting, we took part in a demonstration of how drones can support crop protection and crop monitoring.</p></div>
+  <div class="grid g2 tight">{{ ph("/assets/img/drone-vtol.jpg", 300, "Fixed-wing drone", "center", "(max-width: 900px) 50vw, 280px") }}{{ ph("/assets/img/drone-quad.jpg", 300, "Quadcopter drone", "center", "(max-width: 900px) 50vw, 280px") }}</div>
+</div></section>
+
+<section class="bg-sand"><div class="wrap">
+  <div class="sec-head center"><div class="eyebrow">How we work</div><h2>Standards, not shortcuts</h2>
+  <p class="lead" style="margin:0 auto">Every production decision and every system we design is built around recognised standards.</p></div>
+  <div class="grid g3">
+    <article class="card"><div class="bd"><div class="num">01</div><h3>Food safety</h3><p>GAP-aligned practices across horticultural production, from field to harvest.</p></div></article>
+    <article class="card"><div class="bd"><div class="num">02</div><h3>Crop protection</h3><p>Correct product use and protective equipment, managed to meet buyer expectations.</p></div></article>
+    <article class="card"><div class="bd"><div class="num">03</div><h3>Traceability</h3><p>Batch labels and records that let a buyer trace produce back to the field.</p></div></article>
+  </div>
+</div></section>

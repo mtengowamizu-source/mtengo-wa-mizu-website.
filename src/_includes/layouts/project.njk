@@ -1,0 +1,34 @@
+---
+layout: layouts/base.njk
+---
+{% from "partials/macros.njk" import phero, ph, card with context %}
+{{ phero('<a href="/projects/">Projects</a> &nbsp;/&nbsp; ' + title, category + (" &middot; " + status if status else ""), title, summary, image, image_position or "center") }}
+
+<section><div class="wrap split wide-l" style="align-items:start">
+  <div>
+    <div class="eyebrow">Overview</div>
+    <div class="prose" style="margin-top:16px">{{ content | safe }}</div>
+    {% if gallery and gallery.length %}
+    <div class="grid {{ 'g2' if gallery.length == 2 else 'g3' }} tight" style="margin-top:34px">
+      {%- for g in gallery %}{{ ph(g.image, 260, g.caption, "center", "(max-width: 900px) 100vw, 360px") }}{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  <aside class="card"><div class="bd">
+    <h3>At a glance</h3>
+    <div class="facts" style="border-top:0">
+      <div class="r narrow"><div>Type</div><div>{{ category }}</div></div>
+      {% if status %}<div class="r narrow"><div>Status</div><div>{{ status }}</div></div>{% endif %}
+      {%- for f in facts %}<div class="r narrow"><div>{{ f.label }}</div><div>{{ f.value }}</div></div>{% endfor %}
+    </div>
+    <a class="btn btn-gold" style="margin-top:20px;justify-content:center" href="/contact/">{{ cta_text or "Talk to us" }}</a>
+  </div></aside>
+</div></section>
+
+{%- set others = collections.projects | exclude(page.url) | limit(3) %}
+<section class="bg-sand"><div class="wrap">
+  <div class="row-head"><div class="sec-head" style="margin:0"><div class="eyebrow">More projects</div><h2>Explore our work</h2></div><a class="link" href="/projects/">All projects</a></div>
+  <div class="grid g3">
+  {%- for p in others %}{{ card(p.data.link or p.url, p.data.title, p.data.summary, p.data.category, "", p.data.image, p.data.image_position or "center", p.data.title, p.data.category, "View project") }}{% endfor %}
+  </div>
+</div></section>

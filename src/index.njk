@@ -1,0 +1,65 @@
+---
+layout: layouts/base.njk
+title: Home
+---
+{% from "partials/macros.njk" import ph, card, newsCard with context %}
+
+<section class="hero">
+  <img class="bg" src="/assets/img/training-field.jpg" alt="" loading="eager" fetchpriority="high" sizes="100vw">
+  <div class="wrap">
+    <div class="eyebrow light">Agribusiness &amp; Agro-Solutions &middot; Salima, Malawi</div>
+    <h1>Rooted in Agriculture. Growing Business. <em>Transforming Lives.</em></h1>
+    <p class="lead">We grow horticultural produce to recognised food-safety standards, and we help cooperatives and development partners across Malawi do the same.</p>
+    <div class="ctas"><a class="btn btn-gold" href="/contact/">Work with us</a><a class="btn btn-line-w" href="/projects/">Explore our projects</a></div>
+  </div>
+</section>
+
+<div class="stats"><div class="wrap">
+{%- for s in site.stats %}<div class="s"><b>{{ s.value }}</b><span>{{ s.label }}</span></div>{% endfor %}
+</div></div>
+
+<section><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">What we do</div><h2>We grow food, and build the systems around it</h2>
+  <p class="lead">Production on the ground, and practical solutions that help others produce better.</p></div>
+  <div class="grid g2">
+    {{ card("/what-we-do/#production", "Growing in the field", "Horticultural production in Thyolo and Salima on GAP-aligned practices for food safety, crop protection and traceability, for hospitality and agroprocessing buyers.", "01 &middot; Agricultural Production", "", "/assets/img/tomato-2.jpg", "center 70%", "", "", "Agricultural Production") }}
+    {{ card("/what-we-do/#agro-solutions", "Consulting and systems", "Agricultural development consultancy, food safety and traceability systems, and technical assistance for cooperatives and development partners.", "02 &middot; Agro-Solutions", "", "/assets/img/training-group-1.jpg", "center 30%", "", "", "Agro-Solutions") }}
+  </div>
+</div></section>
+
+{% if site.announcement.show %}
+<div class="notice"><div class="wrap"><span><span class="tagx">{{ site.announcement.label }}</span><b>{{ site.announcement.text }}</b>{% if site.announcement.detail %} &mdash; {{ site.announcement.detail }}{% endif %}</span>{% if site.announcement.link %}<a class="link" style="color:var(--forest)" href="{{ site.announcement.link }}">Read the announcement</a>{% endif %}</div></div>
+{% endif %}
+
+<section class="bg-sand"><div class="wrap split wide-l">
+  <div><div class="eyebrow">Featured &middot; Agro-Solutions</div><h2 style="margin:14px 0 16px">MT-TRACE: food safety and traceability for informal value chains</h2>
+  <p class="muted">A digital system that follows each batch of produce from the field to the buyer, records hazard checks along the way, and lets buyers verify it with a QR code.</p>
+  <ul class="ticks"><li><b>Batch ID</b> for every farmer&rsquo;s lot</li><li><b>Hazard checkpoints</b> based on HACCP principles</li><li><b>QR lookup</b> for buyers</li></ul>
+  <div class="btns"><a class="btn btn-forest" href="/mt-trace/">About MT-TRACE</a><a class="btn btn-line" href="/mt-trace/#invest">Investor information</a></div></div>
+  <div class="graphic" style="height:420px;border-radius:14px"><div class="gt"><img src="/assets/img/logo-badge.png" alt="" width="120" height="120" style="margin:0 auto 22px" eleventy:ignore><b>MT-TRACE</b><span>Field &rarr; Market</span></div></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="row-head"><div class="sec-head" style="margin:0"><div class="eyebrow">News &amp; updates</div><h2>Latest from the field</h2></div><a class="link" href="/news/">All news</a></div>
+  <div class="grid g3">
+  {%- for post in collections.news | limit(3) %}{{ newsCard(post) }}{% endfor %}
+  </div>
+</div></section>
+
+<section class="bg-sand"><div class="wrap">
+  <div class="split" style="margin-bottom:56px">
+    {{ ph("/assets/img/agro-processors.jpg", 420, "With agro-processing clients", "center 40%") }}
+    <div><div class="eyebrow">Clients &amp; partners</div><h2 style="margin:14px 0 16px">Who we work with</h2>
+    <p class="muted">We work alongside the people who grow, process and buy food, and the programmes that support them.</p>
+    <ul class="ticks">{% for c in site.clients %}<li><b>{{ c.name }}</b> {{ c.text }}</li>{% endfor %}</ul></div>
+  </div>
+  <div class="partners">
+  {%- for p in site.partners %}<div>{{ p.name }}<small>{{ p.note }}</small></div>{% endfor %}
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="cta">
+  <img class="bg" src="/assets/img/ppe-spraying.jpg" alt="" sizes="100vw" style="object-position:center 30%">
+  <div class="in"><div><h2>Let&rsquo;s grow something together</h2><p>Cooperatives, development partners, hospitality and agroprocessing buyers, and investors: talk to us about your next project.</p></div>
+  <a class="btn btn-gold" href="/contact/">Contact us</a></div>
+</div></div></section>

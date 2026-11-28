@@ -1,0 +1,18 @@
+---
+layout: layouts/base.njk
+title: Projects
+---
+{% from "partials/macros.njk" import phero, card with context %}
+{{ phero("Projects", "Our work", "Projects", "Production, farmer training, innovation and research.", "/assets/img/training-group-1.jpg", "center 30%") }}
+
+<section><div class="wrap">
+  <div class="chips" role="group" aria-label="Filter projects">
+    <button type="button" class="chip on" data-filter="all">All</button>
+    {%- for c in collections.projects | categories %}<button type="button" class="chip" data-filter="{{ c | slugify2 }}">{{ c }}</button>{% endfor %}
+  </div>
+  <div class="grid g3" id="project-grid">
+  {%- for p in collections.projects %}
+    <div class="fitem" data-cat="{{ p.data.category | slugify2 }}">{{ card(p.data.link or p.url, p.data.title, p.data.summary, p.data.category, "", p.data.image, p.data.image_position or "center", p.data.title, p.data.category, "View project") }}</div>
+  {%- endfor %}
+  </div>
+</div></section>

@@ -1,0 +1,29 @@
+---
+layout: layouts/base.njk
+title: Publications
+---
+{% from "partials/macros.njk" import phero with context %}
+{{ phero("Publications", "Research &amp; publications", "Publications", "Papers, presentations and reports from our work.", "/assets/img/ncst-presentation.jpg", "center 30%") }}
+
+<section><div class="wrap">
+  <div class="publist">
+  {%- for p in collections.publications %}
+  <article class="card pub">
+    <div class="pimg">{% if p.data.image %}<img src="{{ p.data.image }}" alt="" sizes="(max-width: 900px) 100vw, 360px" style="object-position:{{ p.data.image_position or 'center' }}">{% else %}<div class="graphic" style="height:100%"><div class="gt"><b>{{ p.data.type }}</b></div></div>{% endif %}</div>
+    <div class="bd">
+      <div class="meta"><span class="pill">{{ p.data.type }}</span><span>{{ p.data.venue }}{% if p.data.venue %} &middot; {% endif %}{{ p.date | showDate(p.data.display_date) }}</span></div>
+      <h2>{{ p.data.title }}</h2>
+      {% if p.data.authors %}<p>{{ p.data.authors }}</p>{% endif %}
+      {% if p.data.abstract %}<details class="abstract"><summary>Read abstract</summary><p>{{ p.data.abstract }}</p></details>{% endif %}
+      <div class="btns">
+        {% if p.data.pdf %}<a class="btn btn-forest" href="{{ p.data.pdf }}" download>Download PDF</a>{% endif %}
+        {% if p.data.link %}<a class="btn btn-line" href="{{ p.data.link }}" rel="noopener" target="_blank">View online</a>{% endif %}
+        {% if not p.data.pdf and not p.data.link %}<a class="btn btn-line" href="/contact/?topic=Publication">Request a copy</a>{% endif %}
+      </div>
+    </div>
+  </article>
+  {%- else %}
+  <p class="muted">Publications will appear here.</p>
+  {%- endfor %}
+  </div>
+</div></section>

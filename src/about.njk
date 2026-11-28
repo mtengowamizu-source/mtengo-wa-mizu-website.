@@ -1,0 +1,39 @@
+---
+layout: layouts/base.njk
+title: About
+---
+{% from "partials/macros.njk" import phero, ph, card with context %}
+{{ phero("About", "About us", "Value grown from strong roots", site.name + " is a registered Malawian agribusiness and agricultural development consultancy, headquartered in Salima with operations in Thyolo District.", "/assets/img/farm-buildings.jpg") }}
+
+<section><div class="wrap split">
+  <div><div class="eyebrow">Our story</div><h2 style="margin:14px 0 20px">From the field to the systems around it</h2>
+  <p class="muted">Founded in 2021 and registered as a limited company in 2023, we work in two connected ways.</p>
+  <p class="muted">Our <b class="hl">Agricultural Production</b> division grows horticultural produce for hospitality and agroprocessing buyers. Our <b class="hl">Agro-Solutions</b> division brings consultancy, training, and food safety and traceability systems to cooperatives and development partners.</p>
+  <p class="muted">What links them is a commitment to recognised standards, so the produce we grow and the systems we build can be trusted by the people who buy from them.</p></div>
+  <div class="stack">{{ ph("/assets/img/facilitating.jpg", 460, "", "center 25%") }}<figure class="ph back" style="height:220px"><img src="/assets/img/agro-processors.jpg" alt="With agro-processing clients" sizes="300px" style="object-position:center 40%"></figure></div>
+</div></section>
+
+<section class="bg-forest on-dark"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow light">Our journey</div><h2>Milestones</h2></div>
+  <div class="tl">
+  {%- for m in site.milestones %}<div class="t"><b>{{ m.year }}</b><p>{{ m.text }}</p></div>{% endfor %}
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Where we work</div><h2>Two bases, one standard</h2></div>
+  <div class="grid g2">
+    {{ card("/contact/", "Salima", "Head office, horticultural production, and Agro-Solutions work with cooperatives in Salima.", "Headquarters", "", "/assets/img/field-visit.jpg", "center 40%", "", "", "Contact our office") }}
+    {{ card("/projects/thyolo-horticultural-project/", "Thyolo District", "Horticultural production project for hospitality and agroprocessing buyers, started in 2024.", "Secondary operations", "", "/assets/img/tomato-1.jpg", "center 60%", "", "", "The Thyolo project") }}
+  </div>
+</div></section>
+
+<section class="bg-sand"><div class="wrap split" style="align-items:start">
+  <div><div class="eyebrow">What we bring</div><h2 style="margin:14px 0 18px">Experience and networks</h2>
+  <p class="muted">Our team brings more than ten years of consulting on World Bank-funded programmes (AGCOM II / MFSRP), the COLEAD FFM+ Project and IFAD-funded initiatives.</p></div>
+  <div class="facts">
+  {%- for p in site.partners %}<div class="r"><div>{{ p.name }}</div><div>{{ p.detail }}</div></div>{% endfor %}
+    <div class="r"><div>Salima cooperatives</div><div>Agro-Solutions partners</div></div>
+    <div class="r"><div>Agro-processors</div><div>Clients we have worked with</div></div>
+  </div>
+</div></section>

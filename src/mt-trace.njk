@@ -1,0 +1,35 @@
+---
+layout: layouts/base.njk
+title: MT-TRACE
+summary: A digital food safety and traceability system for Malawi's informal agricultural value chains.
+---
+{% from "partials/macros.njk" import phero, ph with context %}
+{{ phero("MT-TRACE", "Agro-Solutions &middot; Digital traceability", "MT-TRACE", "A digital food safety and traceability system for Malawi&rsquo;s informal agricultural value chains, helping smallholder farmers and buyers track produce from field to market.") }}
+
+<section><div class="wrap split">
+  <div><div class="eyebrow">The problem</div><h2 style="margin:14px 0 18px">Buyers can&rsquo;t see where informal produce came from, or whether it is safe</h2>
+  <p class="muted">Maize, groundnuts and vegetables from smallholder farms pass through many hands without records. Hazards such as aflatoxin are hard to control, and buyers who need proof of safety have nothing to rely on.</p></div>
+  {{ ph("/assets/img/training-group-2.jpg", 400, "Working with farmers", "center 35%") }}
+</div></section>
+
+<section class="bg-sand"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">How it works</div><h2>From field to market, on one record</h2></div>
+  <div class="grid g4">
+    <article class="card"><div class="bd"><div class="num">1</div><h3>Record</h3><p>Facilitators log each farmer&rsquo;s batch at the field and give it a batch ID.</p></div></article>
+    <article class="card"><div class="bd"><div class="num">2</div><h3>Check</h3><p>Hazard checkpoints, based on HACCP principles, are recorded at each stage.</p></div></article>
+    <article class="card"><div class="bd"><div class="num">3</div><h3>Label</h3><p>Each batch gets a QR code and a report.</p></div></article>
+    <article class="card"><div class="bd"><div class="num">4</div><h3>Verify</h3><p>Buyers scan the code to look up the batch history.</p></div></article>
+  </div>
+</div></section>
+
+<section id="invest"><div class="wrap split">
+  <div><div class="eyebrow">Where we are</div><h2 style="margin:14px 0 18px">From prototype to real users</h2>
+  <p class="muted">A working prototype is built. Through <b class="hl">ASIF Ignite Africa Cohort 1</b> (November 2026 to February 2027) we are testing MT-TRACE with cooperatives and buyers.</p>
+  <p class="muted">Smallholder farmers are not charged. Cooperatives, buyers and processors pay.</p>
+  <p class="muted small">ASIF Ignite Africa is part of the Adaptation SME Innovation Facility (ASIF), implemented by UNIDO in collaboration with BFA Global under the Adaptation Fund Climate Innovation Accelerator.</p></div>
+  <div class="cta panel"><div class="in">
+    <div class="eyebrow light">For investors and partners</div><h2>Invest in MT-TRACE</h2>
+    <p>We are speaking with investors and partners to take MT-TRACE from prototype to field use.</p>
+    <div class="btns">{% if site.mt_trace_onepager %}<a class="btn btn-gold" href="{{ site.mt_trace_onepager }}">Download one-pager</a>{% endif %}<a class="btn {{ 'btn-line-w' if site.mt_trace_onepager else 'btn-gold' }}" href="/contact/?topic=MT-TRACE">Contact the CEO</a></div>
+  </div></div>
+</div></section>

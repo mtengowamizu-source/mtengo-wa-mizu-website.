@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- set pageTitle = (title + " | " + site.name) if title and title != "Home" else (site.name + " | " + site.subtitle) %}
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ summary or description or site.description }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ pageTitle }}">
+<meta property="og:description" content="{{ summary or description or site.description }}">
+<meta property="og:image" content="{{ site.url }}{{ image or '/assets/img/training-field.jpg' }}">
+<meta name="theme-color" content="#062F1D">
+<link rel="icon" type="image/png" href="/assets/img/logo-badge.png">
+<link rel="preload" href="/assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+{% include "partials/header.njk" %}
+<main id="main">
+{{ content | safe }}
+</main>
+{% include "partials/footer.njk" %}
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

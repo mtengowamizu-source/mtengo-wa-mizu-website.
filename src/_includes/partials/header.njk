@@ -1,0 +1,21 @@
+{%- set nav = [
+  ["/", "Home"], ["/about/", "About"], ["/what-we-do/", "What We Do"], ["/projects/", "Projects"],
+  ["/mt-trace/", "MT-TRACE"], ["/news/", "News"], ["/publications/", "Publications"], ["/team/", "Team"]
+] -%}
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap">
+  <span>Salima &middot; Thyolo &middot; Malawi{% if site.announcement.show %} &nbsp;|&nbsp; <b>{{ site.announcement.text | replace("Selected for ", "") }}</b>{% endif %}</span>
+  <span><a href="tel:{{ site.phones[0] | replace(' ', '') | replace('(0)', '') }}">{{ site.phones[0] }}</a> &nbsp;&middot;&nbsp; <a href="mailto:{{ site.email }}">{{ site.email }}</a></span>
+</div></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/img/logo-badge.png" alt="{{ site.name }} logo" width="56" height="56" eleventy:ignore><span class="nm">{{ site.name }}<small>{{ site.subtitle }}</small></span></a>
+  <nav class="main" id="nav" aria-label="Main">
+    {%- for item in nav %}
+    {%- set u = page.url or "" %}
+    {%- set on = (u == item[0]) or (item[0] != "/" and u.startsWith(item[0])) %}
+    <a href="{{ item[0] }}"{% if on %} class="on" aria-current="page"{% endif %}>{{ item[1] }}</a>
+    {%- endfor %}
+    <a class="btn btn-forest" href="/contact/">Contact us</a>
+  </nav>
+  <button class="burger" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><i></i><i></i><i></i></button>
+</div></header>

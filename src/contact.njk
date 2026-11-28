@@ -1,0 +1,44 @@
+---
+layout: layouts/base.njk
+title: Contact
+---
+{% from "partials/macros.njk" import phero with context %}
+{{ phero("Contact", "Get in touch", "Let&rsquo;s grow something together", "Cooperatives, development partners, hospitality and agroprocessing buyers, and MT-TRACE investors: we&rsquo;d like to hear from you.") }}
+
+<section><div class="wrap split contact" style="align-items:start">
+  <div>
+    <div class="eyebrow">Head office</div><h2 style="margin:14px 0 26px">Visit or call us</h2>
+    <div class="facts">
+      <div class="r narrow"><div>Address</div><div>{{ site.address }}</div></div>
+      <div class="r narrow"><div>Post</div><div>{{ site.po_box }}</div></div>
+      <div class="r narrow"><div>Phone</div><div>{% for p in site.phones %}<a href="tel:{{ p | replace(' ', '') | replace('(0)', '') }}">{{ p }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</div></div>
+      <div class="r narrow"><div>Email</div><div><a href="mailto:{{ site.email }}">{{ site.email }}</a></div></div>
+      {% if site.whatsapp %}<div class="r narrow"><div>WhatsApp</div><div><a href="https://wa.me/{{ site.whatsapp | replace(' ', '') | replace('+', '') | replace('(0)', '') }}" rel="noopener">{{ site.whatsapp }}</a></div></div>{% endif %}
+    </div>
+    <div class="card dark-card"><div class="bd"><h3>Work with us</h3>
+      <ul class="ticks"><li>Cooperatives</li><li>Development partners</li><li>Hospitality and agroprocessing buyers</li><li>MT-TRACE investors</li></ul></div></div>
+  </div>
+
+  <div class="card"><div class="bd form-bd">
+    <h3>Send us a message</h3>
+    <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" data-key="{{ site.web3forms_key }}" data-email="{{ site.email }}">
+      <input type="hidden" name="access_key" value="{{ site.web3forms_key }}">
+      <input type="hidden" name="subject" value="New message from the {{ site.name }} website">
+      <input type="hidden" name="from_name" value="{{ site.name }} website">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+      <div class="grid g2 tight">
+        <div><label for="f-name">Name</label><input class="inp" id="f-name" name="name" required autocomplete="name"></div>
+        <div><label for="f-org">Organisation</label><input class="inp" id="f-org" name="organisation" autocomplete="organization"></div>
+        <div><label for="f-email">Email</label><input class="inp" id="f-email" type="email" name="email" required autocomplete="email"></div>
+        <div><label for="f-phone">Phone</label><input class="inp" id="f-phone" type="tel" name="phone" autocomplete="tel"></div>
+      </div>
+      <div><label for="f-topic">I&rsquo;m interested in</label>
+        <select class="inp" id="f-topic" name="topic">
+          <option>Buying produce</option><option>Consultancy or training</option><option>MT-TRACE</option><option>Partnership</option><option>Publication</option><option>Something else</option>
+        </select></div>
+      <div><label for="f-msg">Message</label><textarea class="inp ta" id="f-msg" name="message" required></textarea></div>
+      <div><button class="btn btn-forest" type="submit">Send message</button></div>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div></div>
+</div></section>

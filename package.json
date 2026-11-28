@@ -1,0 +1,17 @@
+{
+  "name": "mtengo-wa-mizu-website",
+  "version": "1.0.0",
+  "description": "Website of MTENGO wa MIZU LTD",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "cms": "npx decap-server"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "@11ty/eleventy-img": "6.0.4"
+  },
+  "private": true,
+  "type": "module"
+}

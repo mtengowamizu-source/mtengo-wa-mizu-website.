@@ -1,0 +1,44 @@
+{# Reusable building blocks for pages #}
+
+{% macro phero(crumb, eyebrow, heading, lead, img="", pos="center") %}
+<section class="phero{% if not img %} plain{% endif %}">
+  {% if img %}<img class="bg" src="{{ img }}" alt="" loading="eager" fetchpriority="high" sizes="100vw" style="object-position:{{ pos }}">{% endif %}
+  <div class="wrap">
+    <div class="crumb"><a href="/">Home</a> &nbsp;/&nbsp; <span>{{ crumb | safe }}</span></div>
+    <div class="eyebrow light">{{ eyebrow | safe }}</div>
+    <h1>{{ heading | safe }}</h1>
+    {% if lead %}<p class="lead">{{ lead | safe }}</p>{% endif %}
+  </div>
+</section>
+{% endmacro %}
+
+{% macro ph(src, h, cap="", pos="center", sizes="(max-width: 900px) 100vw, 50vw") %}
+<figure class="ph" style="height:{{ h }}px"><img src="{{ src }}" alt="{{ cap }}" sizes="{{ sizes }}" style="object-position:{{ pos }}">{% if cap %}<figcaption>{{ cap }}</figcaption>{% endif %}</figure>
+{% endmacro %}
+
+{% macro graphic(big, small, h=230, logo=false) %}
+<div class="graphic" style="height:{{ h }}px"><div class="gt">{% if logo %}<img src="/assets/img/logo-badge.png" alt="" width="110" height="110" style="margin:0 auto 20px" eleventy:ignore>{% endif %}<b>{{ big | safe }}</b><span>{{ small | safe }}</span></div></div>
+{% endmacro %}
+
+{# media: image path or "" for a branded graphic #}
+{% macro card(href, title, text, pill="", meta="", img="", pos="center", gbig="", gsmall="", linktext="Read more") %}
+<article class="card">
+  <a href="{{ href }}" class="img" tabindex="-1" aria-hidden="true">
+    {% if img %}<img src="{{ img }}" alt="" sizes="(max-width: 900px) 100vw, 380px" style="object-position:{{ pos }}">{% else %}<div class="graphic" style="height:100%"><div class="gt"><b>{{ gbig or title }}</b><span>{{ gsmall | safe }}</span></div></div>{% endif %}
+  </a>
+  <div class="bd">
+    {% if pill %}<div class="meta"><span class="pill{% if meta %} gold{% endif %}">{{ pill | safe }}</span>{{ meta | safe }}</div>{% endif %}
+    <h3><a href="{{ href }}">{{ title | safe }}</a></h3>
+    <p>{{ text | safe }}</p>
+    <a class="link" href="{{ href }}">{{ linktext }}</a>
+  </div>
+</article>
+{% endmacro %}
+
+{% macro newsCard(post) %}
+{{ card(post.url, post.data.title, post.data.summary, post.data.category, (post.date | showDate(post.data.display_date)), post.data.image, post.data.image_position or "center", post.data.title, post.data.category) }}
+{% endmacro %}
+
+{% macro projectCard(p) %}
+{{ card(p.url, p.data.title, p.data.summary, p.data.category, "", p.data.image, p.data.image_position or "center", p.data.title, p.data.category, "View project") }}
+{% endmacro %}

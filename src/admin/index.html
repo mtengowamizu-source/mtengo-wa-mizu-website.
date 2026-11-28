@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Staff admin | MTENGO wa MIZU LTD</title>
+  <link rel="icon" type="image/png" href="/assets/img/logo-badge.png">
+</head>
+<body>
+  <script>window.CMS_MANUAL_INIT = true;</script>
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script>
+    // Log in through this website's own address, so the same files work on
+    // the pages.dev address and on a custom domain.
+    var onLocalhost = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    CMS.init({
+      config: onLocalhost ? {} : {
+        backend: { base_url: location.origin, auth_endpoint: "api/auth" },
+        site_url: location.origin,
+        display_url: location.origin
+      }
+    });
+    CMS.registerPreviewStyle("/assets/site.css");
+  </script>
+</body>
+</html>
